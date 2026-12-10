@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS_DIR = ROOT / "docs" / "code-style"
 CORE_DIR = DOCS_DIR / "core"
 LANG_DIR = DOCS_DIR / "languages"
-SPEC_VERSION = "1.8"
+SPEC_VERSION = "2.0"
 SPEC_PATH = ROOT / f"PURELINE_SPECIFICATION_{SPEC_VERSION}.md"
 
 GENERATED_BANNER = (
@@ -51,22 +51,14 @@ PROFILE_ORDER: tuple[str, ...] = (
     "novus.md",
     "react.md",
     "python.md",
-    "qml.md",
     "astro.md",
     "html.md",
     "css.md",
-    "csharp.md",
-    "angular.md",
     "vue.md",
-    "gdscript.md",
     "c.md",
     "cpp.md",
-    "lua.md",
     "dart.md",
     "flutter.md",
-    "v.md",
-    "swift.md",
-    "kotlin.md",
 )
 
 PROFILE_TREE_LABELS: dict[str, str] = {
@@ -81,22 +73,14 @@ PROFILE_TREE_LABELS: dict[str, str] = {
     "novus.md": "Pureline Novus",
     "react.md": "Pureline React",
     "python.md": "Pureline Python",
-    "qml.md": "Pureline QML",
     "astro.md": "Pureline Astro",
     "html.md": "Pureline HTML",
     "css.md": "Pureline CSS",
-    "csharp.md": "Pureline C#",
-    "angular.md": "Pureline Angular",
     "vue.md": "Pureline Vue",
-    "gdscript.md": "Pureline GDScript",
     "c.md": "Pureline C",
     "cpp.md": "Pureline C++",
-    "lua.md": "Pureline Lua",
     "dart.md": "Pureline Dart",
     "flutter.md": "Pureline Flutter",
-    "v.md": "Pureline V",
-    "swift.md": "Pureline Swift",
-    "kotlin.md": "Pureline Kotlin",
 }
 
 RULE_HEADING_RE = re.compile(r"^### (PL-([A-Z]+)-(\d{3})) — ", re.M)

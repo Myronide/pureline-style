@@ -10,6 +10,12 @@ All notable changes to the Pureline Code Style specification are documented in t
 
 ---
 
+## 2.0
+
+- **Breaking — Removed language and framework profiles:** Removed 8 profiles to focus Pureline on 19 actively maintained stacks: Angular (`PL-NG-001`–`PL-NG-009`), C# (`PL-CS-001`–`PL-CS-009`), GDScript (`PL-GD-001`–`PL-GD-010`), Kotlin (`PL-KT-001`–`PL-KT-011`), Lua (`PL-LUA-001`–`PL-LUA-012`), QML (`PL-QML-001`–`PL-QML-011`), Swift (`PL-SW-001`–`PL-SW-011`), and V (`PL-V-001`–`PL-V-010`).
+- **Core and tooling cleanup:** Removed references to the dropped profiles from the shared core guides, folder density defaults, tooling lists, suppression examples, and `scripts/pureline_spec.py`.
+- **Specification bump:** Updated generated specification to `PURELINE_SPECIFICATION_2.0.md` (272 rules across 19 profiles).
+
 ## 1.8
 
 - **Core completeness:** Added stable rule IDs to existing core guides (`PL-FMT-002`, `PL-ARCH-002`–`PL-ARCH-003`, `PL-STATE-001`–`PL-STATE-002`, `PL-PERF-001`) and extended `PL-CORE` with `PL-CORE-023`–`PL-CORE-025`.

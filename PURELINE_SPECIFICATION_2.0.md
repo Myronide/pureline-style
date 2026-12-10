@@ -1,6 +1,6 @@
 <!-- Generated from docs/code-style/ by scripts/pureline_spec.py build. Edit the topic and profile files under docs/code-style/ instead of editing this file directly. -->
 
-# Pureline Specification 1.8
+# Pureline Specification 2.0
 
 ## Definition
 
@@ -37,7 +37,7 @@ The central Pureline principles are:
 
 > **Linear Flow. Explicit Intent. Minimal Noise. Small Units. Clear Ownership. Cohesion over Size.**
 
-**Version 1.8:** Completes core rule IDs (`PL-FMT-002`, `PL-ARCH-002`–`PL-ARCH-003`, `PL-STATE-001`–`PL-STATE-002`, `PL-PERF-001`, `PL-CORE-023`–`PL-CORE-025`), adds dedicated core guides for error handling (`PL-ERR-*`), lifecycle and concurrency (`PL-LIFE-*`), testing (`PL-TEST-*`), and security boundaries (`PL-SEC-*`), defines severity classes and the cross-language `pureline-ignore <RULE-ID>: <reason>` suppression format, and establishes `docs/code-style/` as the single source of truth for the generated specification. All existing rule IDs and the Cohesion over Size principle are preserved. See [CHANGELOG.md](CHANGELOG.md) for prior releases.
+**Version 2.0:** Focuses the standard on 19 actively maintained language and framework profiles by removing the Angular (`PL-NG-*`), C# (`PL-CS-*`), GDScript (`PL-GD-*`), Kotlin (`PL-KT-*`), Lua (`PL-LUA-*`), QML (`PL-QML-*`), Swift (`PL-SW-*`), and V (`PL-V-*`) profiles and their references across core and tooling guides. All remaining rule IDs and the Cohesion over Size principle are preserved. See [CHANGELOG.md](CHANGELOG.md) for prior releases.
 
 ---
 
@@ -328,7 +328,6 @@ When the limit is exceeded, split the package or folder by responsibility instea
 | JavaScript | Maximum 10 production source modules per feature/source folder |
 | TypeScript | Maximum 10 production source modules per feature/source folder |
 | React | Maximum 10 hand-maintained source files per feature/component folder |
-| Angular | Maximum 10 hand-maintained source files per feature folder |
 | Vue | Maximum 10 hand-maintained source files per feature folder |
 | Astro | Maximum 10 component files per `src/components/` folder |
 | CSS | Maximum 10 stylesheets per stylesheet folder |
@@ -336,17 +335,10 @@ When the limit is exceeded, split the package or folder by responsibility instea
 | Rust | Maximum 10 hand-maintained production `.rs` files per feature/source folder |
 | Novus | Maximum 10 `.nv` / `.nvh` files per package folder |
 | Python | Maximum 10 hand-maintained modules per package |
-| QML | Maximum 10 QML component files per component folder |
-| C# | Maximum 10 hand-maintained source files per namespace folder |
-| GDScript | Maximum 10 hand-maintained script files per folder |
 | C | Maximum 10 hand-maintained `.c` and `.h` files per feature folder |
 | C++ | Maximum 10 hand-maintained `.hpp` and `.cpp` files per source folder |
-| Lua | Maximum 10 hand-maintained Lua modules per folder |
 | Dart | Maximum 10 hand-maintained source files per folder under `lib/` |
 | Flutter | Maximum 10 hand-maintained source files per feature folder |
-| V | Maximum 10 hand-maintained `.v` source files per module folder |
-| Swift | Maximum 10 hand-maintained `.swift` files per source folder |
-| Kotlin | Maximum 10 hand-maintained `.kt` source files per package folder |
 
 HTML pages follow the site's route or template layout rather than a per-folder module count.
 
@@ -485,7 +477,7 @@ Pureline distinguishes between unnecessary vertical expansion and meaningful sem
 
 ### PL-FMT-002 — Canonical Formatters Take Precedence
 
-When a language has an official or project-standard formatter (`rustfmt`, `gofmt`, `ruff format`, `prettier`, `biome`, `clang-format`, `dart format`, `dotnet format`, `swift-format`, `ktlint`, `crystal tool format`, `v fmt`), that formatter is the formatting authority.
+When a language has an official or project-standard formatter (`rustfmt`, `gofmt`, `ruff format`, `prettier`, `biome`, `clang-format`, `dart format`, `crystal tool format`), that formatter is the formatting authority.
 
 Pureline never demands manual line packing or alignment that the project's formatter would undo. Prefer clear expression structure over formatting directives that fight the formatter.
 
@@ -622,7 +614,7 @@ Prefer immutable values by default.
 
 Mutation should be intentional, local, and easy to identify.
 
-Preferred examples include Java records, TypeScript `readonly` data, `const` in JavaScript, `let` (without `mut`) in Rust, `val` in Kotlin, `@dataclass(frozen=True)` in Python, and short-lived mutable local state.
+Preferred examples include Java records, TypeScript `readonly` data, `const` in JavaScript, `let` (without `mut`) in Rust, `@dataclass(frozen=True)` in Python, and short-lived mutable local state.
 
 ```ts
 interface SessionSummary {
@@ -659,7 +651,7 @@ except json.JSONDecodeError as error:
 
 ### PL-ERR-002 — Distinguish Expected Failures from Bugs
 
-Model expected, recoverable failures with the language's explicit error mechanism: `Result<T, E>` in Rust, `(T, error)` in Go, `std::expected` in C++, typed exceptions in Java/Python/C#, or discriminated unions in TypeScript.
+Model expected, recoverable failures with the language's explicit error mechanism: `Result<T, E>` in Rust, `(T, error)` in Go, `std::expected` in C++, typed exceptions in Java/Python, or discriminated unions in TypeScript.
 
 Reserve panics, fatal aborts, and unchecked exceptions for broken invariants or unrecoverable startup errors—never for routine invalid user input or missing remote records.
 
@@ -689,7 +681,7 @@ Resources and background work must have visible owners. Pureline prefers scoped 
 
 Every resource that is opened, acquired, allocated, registered, or subscribed must have an equally visible close, release, free, unregister, or unsubscribe path.
 
-Prefer language-native lexical scoping over manual cleanup whenever available: RAII/`Drop` in Rust and C++, `with` in Python, `using` in C#, `try-with-resources` in Java, `defer` in Go, and `scoped` in Emvus.
+Prefer language-native lexical scoping over manual cleanup whenever available: RAII/`Drop` in Rust and C++, `with` in Python, `try-with-resources` in Java, `defer` in Go, and `scoped` in Emvus.
 
 ```python
 with open(path, encoding="utf-8") as handle:
@@ -799,7 +791,7 @@ Performance optimizations must remain understandable.
 
 # 15. Language Profiles
 
-Choose your language profile from the [guide index](docs/code-style/README.md#language-specific-rules). TypeScript inherits JavaScript as well as the shared core; React, Angular, and Vue sit on top of TypeScript and JavaScript; Flutter sits on top of Dart. Keep Emerald and Emvus profiles separate.
+Choose your language profile from the [guide index](docs/code-style/README.md#language-specific-rules). TypeScript inherits JavaScript as well as the shared core; React and Vue sit on top of TypeScript and JavaScript; Flutter sits on top of Dart. Keep Emerald and Emvus profiles separate.
 
 ```text
 Pureline Core
@@ -830,12 +822,6 @@ Pureline Core
 │   ├── hooks, derived state, effects
 │   ├── pure render, typed props
 │   └── React Hooks lint and strict type checks
-│
-├── Pureline Angular (on JavaScript + TypeScript)
-│   ├── standalone components and OnPush
-│   ├── signals for local and derived state
-│   ├── typed reactive forms
-│   └── ng lint and strict templates
 │
 ├── Pureline Vue (on JavaScript + TypeScript)
 │   ├── <script setup lang="ts">
@@ -889,12 +875,6 @@ Pureline Core
 │   ├── structured async TaskGroup
 │   └── ruff and strict type checking
 │
-├── Pureline C#
-│   ├── .NET naming and nullable reference types
-│   ├── records and using declarations
-│   ├── async all the way with CancellationToken
-│   └── dotnet format and Roslyn analyzers
-│
 ├── Pureline C
 │   ├── guard clauses and checked error codes
 │   ├── explicit heap ownership and single cleanup exit
@@ -907,18 +887,6 @@ Pureline Core
 │   ├── std::expected and clean header split
 │   └── clang-format, clang-tidy, -Wall -Wextra -Werror
 │
-├── Pureline Kotlin
-│   ├── val over var, data classes, sealed types
-│   ├── null safety without !!
-│   ├── named arguments and narrow extensions
-│   └── ktlint and detekt
-│
-├── Pureline Swift
-│   ├── let over var and explicit access control
-│   ├── guard let and safe optional unwrapping
-│   ├── value types by default, exhaustive switch
-│   └── swift-format and SwiftLint
-│
 ├── Pureline Dart
 │   ├── final and const by default
 │   ├── sound null safety without !
@@ -930,30 +898,6 @@ Pureline Core
 │   ├── const widget classes over helper methods
 │   ├── one state management approach, mounted checks
 │   └── flutter analyze and widget tests
-│
-├── Pureline QML
-│   ├── Qt 6 components, one root object per file
-│   ├── required properties and declarative bindings
-│   ├── Theme tokens and layouts
-│   └── qmllint
-│
-├── Pureline Lua
-│   ├── local by default and module tables
-│   ├── explicit nil checks and guard clauses
-│   ├── shallow tables and clear error returns
-│   └── StyLua and luacheck
-│
-├── Pureline GDScript
-│   ├── static typing everywhere
-│   ├── @export, @onready, and typed signals
-│   ├── shallow scene paths and small node scripts
-│   └── gdformat and gdlint
-│
-├── Pureline V
-│   ├── immutable by default
-│   ├── Result / Option types with or {} guards
-│   ├── explicit struct initialization
-│   └── v fmt and v vet
 │
 ├── Pureline Novus (.nv / .nvh / .nvmd)
 │   ├── final / var / explicit types
@@ -2789,109 +2733,6 @@ Follow `ruff format` or black for layout, quotes, and trailing commas. Pureline 
 
 ---
 
-Apply the [shared core rules](docs/code-style/README.md#shared-rules) with this profile. QML is declarative: a file describes an object tree, its properties, and its bindings. JavaScript inside QML is for small expressions and handlers, and the [JavaScript profile](docs/code-style/languages/javascript.md) applies to every block in it. Pureline QML targets **Qt 6** with Qt Quick.
-
-## QML Profile
-
-```text
-Root object
-↓
-Properties (inputs and bindings)
-↓
-Child objects (layout)
-↓
-Handlers (behaviour)
-```
-
-### PL-QML-001 — One Root Object per File
-
-Each `.qml` file defines one component whose name is the file name (`SessionCard.qml` defines `SessionCard`). Put nested helper components in their own files when they are reused; keep a helper inline only when nothing else uses it.
-
-### PL-QML-002 — Naming
-
-- Component files and type names: `PascalCase`.
-- Properties, signals, functions, and ids: `lowerCamelCase`.
-- Ids name the role of the object (`titleLabel`, `retryButton`), never its type or position (`text1`, `rect2`).
-- Signal handlers follow the signal name: `onClicked`, `onAccepted`.
-
-### PL-QML-003 — Declare Interfaces Explicitly
-
-Declare the inputs of a component with `required property` and a type. Use `readonly property` for values the component computes. Enable `pragma ComponentBehavior: Bound` so that ids resolve through explicit scope.
-
-```qml
-pragma ComponentBehavior: Bound
-
-Item {
-    id: root
-
-    required property string title
-    required property bool active
-    readonly property color accent: active ? "#22d3ee" : "#8d8da6"
-}
-```
-
-### PL-QML-004 — Bindings Over Imperative Assignment
-
-Express state as a binding (`visible: user.active`). Do not copy values in `Component.onCompleted` or in handlers when a binding would keep them correct. Assign imperatively only for a one-time action, such as starting an animation or sending a request.
-
-### PL-QML-005 — Guards Are Bindings or Early Returns
-
-Use `visible`, `enabled`, and `Loader.active` to switch branches. In a JavaScript function, return early instead of nesting the main path inside a condition.
-
-```qml
-function submit() {
-    if (!form.valid) {
-        return;
-    }
-
-    backend.send(form.payload());
-}
-```
-
-### PL-QML-006 — Keep Expressions Small
-
-A binding holds one expression of at most one conditional and a short call. Move longer logic into a named function or a C++ / Python backend object. Nested ternaries are not Pureline.
-
-Keep a short binding on the property that uses it. Name the condition
-when multiple controls share it.
-
-```text
-Named property                          │ ✓ Pureline
-Item {                                  │ Item {
-    id: root                            │     id: root
-                                        │
-    readonly property bool canSave:     │     Button {
-        form.valid && !form.saving      │         text: qsTr("Save")
-                                        │         enabled: form.valid
-    Button {                            │             && !form.saving
-        text: qsTr("Save")              │     }
-        enabled: root.canSave           │ }
-    }                                   │
-}                                       │
-```
-
-### PL-QML-007 — Property Order Groups the Object
-
-Write the properties of an object in this order, with a blank line between groups: identity (`id`), required and public properties, bindings, child objects, signal handlers, functions.
-
-### PL-QML-008 — Layout Is Declarative
-
-Use `Layout` types (`RowLayout`, `ColumnLayout`, `GridLayout`) and anchors for placement. Do not hard-code absolute `x` and `y` values for content that must adapt to size. Hard-coded sizes belong to design tokens in a `Theme` singleton.
-
-### PL-QML-009 — Theme and Tokens in One Place
-
-Colours, spacing, and font sizes come from one `Theme` singleton (`pragma Singleton`). Components read tokens; they never repeat literal values.
-
-### PL-QML-010 — Folder Density
-
-A folder of QML components holds at most **10 files** by default. Group components by feature (`views/session/`), and keep shared controls in one `controls/` folder.
-
-### PL-QML-011 — Tooling
-
-Run `qmllint` (with `--unqualified` warnings enabled) and the `qmlformat` tool in CI. Test behaviour with `QtTest`, and keep warnings intentional.
-
----
-
 Apply the [shared core rules](docs/code-style/README.md#shared-rules) with this profile, and the [TypeScript profile](docs/code-style/languages/typescript.md) for the frontmatter script. Astro renders HTML on the server or at build time and ships JavaScript only where it is needed. Pureline Astro keeps that model visible: static by default, interactive where declared. Pureline is compatible with Astro 5 and later.
 
 ## Astro Profile
@@ -3124,268 +2965,6 @@ Run a linter such as `stylelint` with the project's rules in CI. Enable the styl
 
 ---
 
-Apply the [shared core rules](docs/code-style/README.md#shared-rules) with this profile. C# is a managed, brace-based language with strong compiler support. Pureline C# targets **.NET 8** or later.
-
-## C# Profile
-
-### PL-CS-001 — Naming Follows the .NET Convention
-
-Use `PascalCase` for types, members, and constants, `camelCase` for locals and parameters, and `_camelCase` for private fields. Names state the role of a value, not its type.
-
-```csharp
-public static class SessionRules
-{
-    public static bool IsExpired(DateTimeOffset lastSeen, TimeSpan maxAge) =>
-        DateTimeOffset.UtcNow - lastSeen > maxAge;
-}
-```
-
-### PL-CS-002 — Nullable Reference Types Are On
-
-Set `<Nullable>enable</Nullable>` in every project. `string` never holds null, and `string?` declares that it may. Do not silence the compiler with `!`; fix the flow instead.
-
-```csharp
-public sealed class UserProfile
-{
-    public required string Name { get; init; }
-    public string? Nickname { get; init; }
-}
-```
-
-Prefer `?.` with `??` when the only purpose of the null check is to select
-a fallback. In this example, `Name` is non-nullable.
-
-```text
-− Separate null guard            │ ✓ Pureline
-if (user is null)                │ return user?.Name ?? "Guest";
-{                                │
-    return "Guest";              │
-}                                │
-                                 │
-return user.Name;                │
-```
-
-### PL-CS-003 — Records for Immutable Data
-
-Model data that moves between layers as a `record`. Derive changed copies with `with` instead of mutating. Use a class only when the object has identity or behaviour of its own.
-
-```csharp
-public sealed record Session(string Id, string Title, bool IsActive);
-
-public static Session Rename(Session session, string title) =>
-    session with { Title = title };
-```
-
-### PL-CS-004 — Guard Clauses Return Early
-
-Check invalid input first and return immediately, so the main path stays at the outer indentation level with no `else`. See [control flow](docs/code-style/core/control-flow.md).
-
-```csharp
-public static decimal Discount(decimal total)
-{
-    if (total <= 0)
-    {
-        return 0;
-    }
-
-    return total * 0.1m;
-}
-```
-
-### PL-CS-005 — Dispose with `using` Declarations
-
-Use a `using` declaration so disposal happens at the end of the enclosing scope. Each `IDisposable` has one owner, and that owner disposes it.
-
-```csharp
-public static string ReadFirstLine(string path)
-{
-    using var reader = new StreamReader(path);
-    return reader.ReadLine() ?? string.Empty;
-}
-```
-
-### PL-CS-006 — Async All the Way with Task
-
-Return `Task` or `Task<T>`, suffix the name with `Async`, accept a `CancellationToken`, and never block with `.Result` or `.Wait()`. Use `ValueTask` only where a measurement justifies it.
-
-```csharp
-public static async Task<string> LoadBodyAsync(HttpClient client, string url, CancellationToken ct)
-{
-    using var response = await client.GetAsync(url, ct);
-    return await response.Content.ReadAsStringAsync(ct);
-}
-```
-
-### PL-CS-007 — LINQ Only When It Reads Clearly
-
-Use LINQ for one linear transformation: a filter, a projection, or a materialization. Switch to a `foreach` loop when the query has side effects, branches, or more than three chained operators.
-
-```csharp
-public static List<string> ActiveTitles(IEnumerable<Session> sessions) =>
-    sessions.Where(s => s.IsActive).Select(s => s.Title).ToList();
-```
-
-### PL-CS-008 — Namespace per Folder, Bounded Folder Density
-
-The namespace mirrors the folder path, so `Sessions/Views/` uses `Acme.Sessions.Views`. A folder holds at most **10 hand-maintained source files** by default. Group by feature rather than by kind, and exceed the limit only when every file serves one responsibility (cohesion over size, see [structure](docs/code-style/core/structure.md)).
-
-```csharp
-namespace Acme.Sessions.Views;
-
-public sealed class SessionCard
-{
-    public required string Title { get; init; }
-}
-```
-
-### PL-CS-009 — Tooling
-
-Run `dotnet format --verify-no-changes` in CI as the official formatter. Enable the Roslyn analyzers and add StyleCop.Analyzers for naming and ordering rules, keep warnings intentional, and test behaviour with xUnit or NUnit (see [tooling](docs/code-style/tooling.md)).
-
-```xml
-<PropertyGroup>
-  <Nullable>enable</Nullable>
-  <AnalysisLevel>latest-recommended</AnalysisLevel>
-  <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
-  <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-</PropertyGroup>
-```
-
----
-
-Apply the [shared core rules](docs/code-style/README.md#shared-rules), the [JavaScript profile](docs/code-style/languages/javascript.md), and the [TypeScript profile](docs/code-style/languages/typescript.md) together with this profile. The Angular profile targets **Angular 17 or later** with TypeScript in strict mode. A component reads as a small pipeline: inputs in, guards in the template, derived values, markup out.
-
-## Angular Profile
-
-### PL-NG-001 — Standalone Components and `inject()`
-
-Every component is standalone (default from Angular 19; set `standalone: true` on 17 and 18). Declare dependencies with `inject()` as `private readonly` fields, so the class body starts with its state, not with a constructor.
-
-```ts
-@Component({
-    selector: 'app-session-card',
-    template: `<h2>{{ session().name }}</h2>`,
-})
-export class SessionCardComponent {
-    readonly session = input.required<Session>();
-    private readonly router = inject(Router);
-}
-```
-
-### PL-NG-002 — Signals Hold State, OnPush Renders It
-
-- `signal()` holds writable state, `computed()` derives values, `input()` and `output()` form the interface; never keep a derived value in a second field. Every component sets `ChangeDetectionStrategy.OnPush`, so signals read in the template drive the updates.
-
-```ts
-@Component({
-    selector: 'app-counter',
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    template: `<button (click)="increment()">{{ count() }} / {{ doubled() }}</button>`,
-})
-export class CounterComponent {
-    readonly count = signal(0);
-    readonly doubled = computed(() => this.count() * 2);
-    increment(): void {
-        this.count.update((value) => value + 1);
-    }
-}
-```
-
-When a template value is derived from a signal, prefer `computed()` over
-a getter that repeats the calculation on every access.
-
-```text
-Getter                               │ ✓ Pureline
-get activeCount(): number {          │ readonly activeCount = computed(() =>
-    return this.users().filter(      │     this.users().filter(
-        (user) => user.active,       │         (user) => user.active,
-    ).length;                        │     ).length,
-}                                    │ );
-                                     │
-<span>{{ activeCount }}</span>       │ <span>{{ activeCount() }}</span>
-```
-
-### PL-NG-003 — Built-in Control Flow with `track`
-
-Use `@if`, `@for`, and `@switch`; do not use `*ngIf` or `*ngFor` in new code. Every `@for` tracks a stable identifier from the data, never `$index` for lists that can change. Use `@empty` for the empty state.
-
-```html
-@for (session of sessions(); track session.id) {
-    <app-session-card [session]="session" />
-} @empty {
-    <p>No sessions yet.</p>
-}
-```
-
-### PL-NG-004 — Typed Reactive Forms
-
-Use reactive forms with `nonNullable` controls, so a reset never yields `null`. After the validity guard, read values with `getRawValue()`, which is fully typed.
-
-```ts
-readonly form = new FormGroup({
-    name: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
-});
-submit(): void {
-    if (this.form.invalid) {
-        return;
-    }
-
-    this.users.create(this.form.getRawValue());
-}
-```
-
-### PL-NG-005 — Smart and Presentational Components
-
-- A **smart** component (a page or route target) injects services, owns the signals, and passes plain inputs down. A **presentational** component receives data through `input()`, reports through `output()`, and injects no services.
-
-```ts
-export class SessionListViewComponent {
-    readonly items = input.required<Session[]>();
-    readonly select = output<string>();
-}
-```
-
-### PL-NG-006 — Services Have One Responsibility
-
-A service talks to one API, holds one piece of shared state, or implements one domain rule. Components never call `HttpClient` directly. Use `providedIn: 'root'` unless a feature needs a scoped instance.
-
-```ts
-@Injectable({ providedIn: 'root' })
-export class SessionApi {
-    private readonly http = inject(HttpClient);
-    list(): Observable<Session[]> {
-        return this.http.get<Session[]>('/api/sessions');
-    }
-}
-```
-
-### PL-NG-007 — Feature Folders and Folder Density
-
-- Group files by feature (`features/sessions/`): component, template, service, and spec together. Name files by role: `session-list.component.ts`, `session-api.service.ts`.
-- A folder holds at most **10 hand-maintained source files** by default ([PL-TS-007](docs/code-style/languages/typescript.md)). Split along responsibilities, not into empty nested folders ([PL-STRUCT-003](docs/code-style/core/structure.md)).
-
-### PL-NG-008 — Strict Types, No `any`
-
-Enable `"strict": true` in `tsconfig.json`. Do not use `any` in components, services, or templates. Treat HTTP or storage data as `unknown` and narrow it at the boundary ([PL-TS-001](docs/code-style/languages/typescript.md)).
-
-```ts
-export function isSession(value: unknown): value is Session {
-    return typeof value === 'object' && value !== null && 'id' in value;
-}
-```
-
-### PL-NG-009 — Tooling
-
-Run `ng lint` (from `@angular-eslint`), `ng build`, and `ng test` in CI. Format with the official formatter, Prettier, and check it with `prettier --check`. Keep warnings intentional: fix them or suppress them with a stated reason.
-
-```bash
-ng build --configuration production
-ng lint
-npx prettier --check .
-```
-
----
-
 Apply the [shared core rules](docs/code-style/README.md#shared-rules), the [JavaScript profile](docs/code-style/languages/javascript.md), and the [TypeScript profile](docs/code-style/languages/typescript.md) together with this profile. The Vue profile targets **Vue 3 with the Composition API, `<script setup>`, and TypeScript in strict mode**. A component reads as a small pipeline: typed inputs, reusable logic, derived values, markup.
 
 ## Vue Profile
@@ -3520,129 +3099,6 @@ A folder holds at most **10 hand-maintained source files** by default. Group com
 ### PL-VUE-010 — Tooling
 
 Run **eslint-plugin-vue** (with its `flat/recommended` configuration) and **Prettier** for linting and formatting, and run **vue-tsc** for type checking in CI. A disabled lint rule needs a comment that says why.
-
----
-
-Apply the [shared core rules](docs/code-style/README.md#shared-rules) with this profile. GDScript 4 is a typed scripting language attached to nodes in scenes. Read the [core principles](docs/code-style/core/principles.md) first; the rules below apply them to nodes, signals, and scenes.
-
-## GDScript Profile
-
-### PL-GD-001 — Static Typing Everywhere
-
-Type every variable, parameter, and return value. The editor checks typed code before it runs, and the types document intent. Use `-> void` for functions that return nothing.
-
-```gdscript
-var hp: int = 10
-var target_position: Vector2 = Vector2.ZERO
-
-func take_damage(amount: int) -> void:
-	hp = maxi(hp - amount, 0)
-```
-
-Prefer `:=` for locals when the initializer makes the static type clear.
-
-```text
-Explicit annotation                 │ ✓ Pureline
-var speed: float = 240.0            │ var speed := 240.0
-var direction: Vector2 = Vector2.UP │ var direction := Vector2.UP
-```
-
-### PL-GD-002 — Export Designer-Facing Values
-
-Expose values a designer should tune with `@export`, typed and ranged where possible. Keep values that belong to the code private to the script.
-
-```gdscript
-@export var max_hp: int = 10
-@export_range(0.0, 2.0, 0.1) var move_speed: float = 1.0
-```
-
-### PL-GD-003 — Node References With @onready
-
-Resolve child nodes once with `@onready`, typed, and name the node by its role. Never fetch nodes with `get_node()` inside a loop or a per-frame callback.
-
-```gdscript
-@onready var sprite: Sprite2D = $Sprite2D
-@onready var hit_timer: Timer = $HitTimer
-```
-
-### PL-GD-004 — Signals Decouple Upward Communication
-
-A node reports events by emitting a signal and does not call into its parents or siblings. The owner that composes the scene connects the signal. Calls flow down to children; events flow up as signals.
-
-```gdscript
-signal health_changed(current: int)
-
-func take_damage(amount: int) -> void:
-	hp = maxi(hp - amount, 0)
-	health_changed.emit(hp)
-```
-
-### PL-GD-005 — Lifecycle Callbacks Serve Their Purpose
-
-Use `_ready()` for setup that needs the node in the tree, `_process(delta)` for frame-rate visuals and timers, and `_physics_process(delta)` for movement and collision. Do not put game rules in `_process` or setup in `_physics_process`.
-
-```gdscript
-func _physics_process(delta: float) -> void:
-	velocity.y += GRAVITY * delta
-	move_and_slide()
-```
-
-### PL-GD-006 — Naming and Constants
-
-- Functions, variables, and signals: `snake_case`. `class_name` and node types: `PascalCase`.
-- Fixed values use `const` and `UPPER_SNAKE_CASE`, so the value and its meaning live in one place.
-- Names state the role (`attack_cooldown`), never a type or position (`thing2`).
-
-```gdscript
-class_name HealthBar
-
-const ATTACK_COOLDOWN: float = 0.6
-```
-
-### PL-GD-007 — Scenes Are Composed From Small Scenes
-
-Build a scene from small reusable scenes, each with its own script and responsibility. Reference direct children by name. Avoid deep node paths, because they couple the script to the internal layout of another scene.
-
-```gdscript
-# Good: the component is a direct child
-@onready var health: HealthComponent = $HealthComponent
-# Avoid: a deep path breaks when the scene layout changes
-# @onready var sprite: Sprite2D = $Body/Visuals/Sprite2D
-```
-
-### PL-GD-008 — Guard Clauses in Scripts
-
-Check invalid state first and return early. The main path of a function stays flat and unindented. Use `is_instance_valid()` before touching a node reference that may have been freed.
-
-```gdscript
-func interact(player: Player) -> void:
-	if not can_interact:
-		return
-	if not is_instance_valid(player):
-		return
-
-	open_dialog()
-```
-
-### PL-GD-009 — Folder Density
-
-A folder of hand-maintained scripts holds at most **10 files** by default. Group scripts by feature, and keep shared components in one folder.
-
-```text
-scenes/
-├── player/      (player.gd, player.tscn, input_reader.gd)
-├── enemies/     (slime.gd, slime.tscn, enemy_spawner.gd)
-└── components/  (health_component.gd, hitbox.gd)
-```
-
-### PL-GD-010 — Tooling
-
-Keep the Godot script editor warnings enabled and fix them rather than hiding them. Run `gdformat` and `gdlint` from the GDScript toolkit (`gdtoolkit`) in CI.
-
-```bash
-gdformat --check scripts/
-gdlint scripts/
-```
 
 ---
 
@@ -3908,164 +3364,6 @@ Format with `clang-format`, lint with `clang-tidy`, and compile with `-Wall -Wex
 // Build:  clang++ -std=c++20 -Wall -Wextra -Werror -c cart.cpp
 // Lint:   clang-tidy cart.cpp -- -std=c++20
 ```
-
----
-
-Apply the [shared core rules](docs/code-style/README.md#shared-rules) with this profile. Lua is small and table-centric: a file is a chunk that builds one module table, and structure comes from plain tables and functions. Pureline Lua targets **Lua 5.4**.
-
-## Lua Profile
-
-```text
-Requires (explicit dependencies)
-↓
-Local helpers
-↓
-Module table
-↓
-return module
-```
-
-### PL-LUA-001 — Local by Default
-
-Declare every variable and function with `local`. A global is shared state that any other file can overwrite silently. Do not write to `_G` or `_ENV` outside a program's entry point. See [naming](docs/code-style/core/naming.md) and [state and side effects](docs/code-style/core/state-and-side-effects.md).
-
-```lua
-local function parse_port(text)
-    return tonumber(text)
-end
-```
-
-### PL-LUA-002 — One Module Table per File
-
-Each file builds a local table, fills it with its public functions, and returns it. Require dependencies at the top so they stay visible.
-
-```lua
-local json = require("json")
-
-local session = {}
-
-function session.create(user)
-    return { id = user.id, active = true }
-end
-
-return session
-```
-
-### PL-LUA-003 — Guard Clauses and Early Return
-
-Check missing and invalid input first, return early, and keep the main path unindented. Follow [control flow](docs/code-style/core/control-flow.md) and [functions](docs/code-style/core/functions.md).
-
-```lua
-function session.rename(current, name)
-    if current == nil then
-        return nil, "missing session"
-    end
-    if type(name) ~= "string" or name == "" then
-        return nil, "invalid name"
-    end
-
-    current.name = name
-    return current
-end
-```
-
-### PL-LUA-004 — Explicit Nil Checks
-
-Compare against `nil` directly. `false` is a real value in Lua, so `if not value` also catches a meaningful `false`. Test `== nil` when the difference matters.
-
-```lua
-local function timeout_or_default(config)
-    if config.timeout == nil then
-        return 30
-    end
-    return config.timeout
-end
-```
-
-Use an explicit `nil` check for an optional boolean so that an explicit
-`false` survives the fallback.
-
-```text
-− Overrides false                          │ ✓ Pureline
-local visible = options.visible or true   │ local visible = options.visible
-                                          │ if visible == nil then
-                                          │     visible = true
-                                          │ end
-```
-
-### PL-LUA-005 — Errors Are Values
-
-Return `nil, err` for expected failures such as a missing file or bad input, and check the pair at the call site. Use `assert` only for programmer errors and broken invariants, where stopping is the correct response.
-
-```lua
-local function read_config(path)
-    local file, err = io.open(path, "r")
-    if file == nil then
-        return nil, err
-    end
-
-    local text = file:read("a")
-    file:close()
-    return text
-end
-```
-
-### PL-LUA-006 — Metatables Only When They Clarify
-
-Plain tables and functions are the default. Use a metatable (`__index` for a type, `__tostring` for debugging output) only when it makes call sites clearer. Do not build inheritance chains or operator overloads for convenience. See [avoid unnecessary abstractions](docs/code-style/core/principles.md).
-
-```lua
-local Stack = {}
-Stack.__index = Stack
-
-function Stack.new()
-    return setmetatable({ items = {} }, Stack)
-end
-```
-
-### PL-LUA-007 — Small Functions
-
-Each function does one thing and fits on a screen. Extract a named local function instead of a long body with a comment marking each section. See [functions](docs/code-style/core/functions.md).
-
-### PL-LUA-008 — String Keys for Records
-
-Records use string keys and dot access. Reserve integer keys for sequences, and never mix the two in one table.
-
-```lua
-local user = { name = "Ada", active = true } -- record: string keys
-local tags = { "admin", "ops" }              -- sequence: integer keys
-```
-
-### PL-LUA-009 — Blocks End on Their Own Lines
-
-Every `function`, `if`, `for`, `while`, and `do` block closes with `end` on its own line, aligned with its opening keyword. Keep blocks multi-line, even for a single statement. See [formatting](docs/code-style/core/formatting.md).
-
-```lua
-for _, job in ipairs(jobs) do
-    if job.pending then
-        start(job)
-    end
-end
-```
-
-### PL-LUA-010 — No Clever One-Liners
-
-Prefer a sequence of plain statements over dense expressions. Do not use `cond and a or b` when `a` can be `nil` or `false`, because the fallback fires silently. Use an `if` instead.
-
-```lua
-local mode = "guest"
-if user.admin then
-    mode = user.mode
-end
-```
-
-### PL-LUA-011 — Folder Density
-
-A folder of hand-maintained Lua modules holds at most **10 files** by default. Group modules by feature (`session/`, `net/`), and keep shared helpers in one `util/` folder. See [structure](docs/code-style/core/structure.md).
-
-### PL-LUA-012 — Tooling
-
-Run `luacheck` in CI with zero warnings, so undefined globals and unused locals fail the build. Format every file with `StyLua`. Treat both tools as the authority on style details they cover.
 
 ---
 
@@ -4416,397 +3714,6 @@ flutter analyze
 
 ---
 
-Apply the [shared core rules](docs/code-style/README.md#shared-rules) together with this profile. Language-native rules and explicit profile exceptions take precedence over cross-language syntax preferences. [Cohesion over Size](docs/code-style/core/structure.md) applies throughout.
-
-## V Profile
-
-### PL-V-001 — Immutable by Default
-
-Variables are immutable unless declared with `mut`. Declare `mut` only where a value must change. See [PL-CORE-010](docs/code-style/core/principles.md).
-
-```v
-limit := 10
-```
-
-### PL-V-002 — Return Result Types for Failures
-
-A fallible function returns `!T` and reports failure with `error(...)`.
-
-```v
-struct User {
-	id   int
-	name string
-}
-
-fn load_user(id int) !User {
-	if id <= 0 {
-		return error('invalid user id')
-	}
-	return User{id: id, name: 'ada'}
-}
-```
-
-### PL-V-003 — Handle Errors Early With `or {}`
-
-Handle a failed call at the call site. Propagate with `!` only when the caller should own the error.
-
-```v
-fn show_user() {
-	user := load_user(42) or { return }
-	println(user.name)
-}
-```
-
-In a function that returns a result, prefer `!` to propagate an unchanged
-error. Use an `or` block when the error path needs additional handling.
-
-```text
-Explicit propagation                  │ ✓ Pureline
-config := load_config(path) or {      │ config := load_config(path)!
-    return err                        │ start(config)
-}                                     │
-                                      │
-start(config)                         │
-```
-
-### PL-V-004 — Use Option Types for Absent Values
-
-Use `?T` when absence is a normal outcome. Use `!T` when failure needs a reason.
-
-```v
-fn find_user(users []User, id int) ?User {
-	for user in users {
-		if user.id == id {
-			return user
-		}
-	}
-	return none
-}
-```
-
-### PL-V-005 — Guard Clauses and Small Functions
-
-Reject invalid input first so the success path stays linear. Each function does one job. See [PL-CORE-003](docs/code-style/core/principles.md) and [PL-CORE-006](docs/code-style/core/principles.md).
-
-```v
-fn withdraw(balance int, amount int) !int {
-	if amount <= 0 {
-		return error('amount must be positive')
-	}
-	return balance - amount
-}
-```
-
-### PL-V-006 — Naming Follows V Conventions
-
-Functions and variables use `snake_case`. Structs and enums use `PascalCase`.
-
-```v
-enum Role {
-	admin
-	guest
-}
-```
-
-### PL-V-007 — Initialise Structs Explicitly
-
-Name every field in a struct literal. Positional initialisation hides which value goes where.
-
-```v
-user := User{id: 1, name: 'ada'}
-```
-
-### PL-V-008 — One Responsibility per Module Folder
-
-In V, a folder is a module. Its files share one `module` declaration and one responsibility. Cohesion matters more than line count ([Cohesion over Size](docs/code-style/core/structure.md)).
-
-```text
-user/
-    user.v     User type and constructors
-    store.v    loading and saving users
-```
-
-### PL-V-009 — Keep Folders Dense Enough to Scan
-
-A folder holds at most 10 hand-maintained source files by default. Generated files do not count. Past that limit, split by responsibility into a sub-module folder.
-
-```text
-billing/
-    invoice/    invoice.v, store.v, render.v
-```
-
-### PL-V-010 — Format and Vet Before Review
-
-Run both tools on every change, so reviews discuss intent instead of layout or suspicious constructs.
-
-```sh
-v fmt -w .
-v vet .
-```
-
----
-
-Apply the [shared core rules](docs/code-style/README.md#shared-rules) together with this profile. Language-native rules and explicit profile exceptions take precedence over cross-language syntax preferences. [Cohesion over Size](docs/code-style/core/structure.md) applies throughout.
-
-## Swift Profile
-
-Pureline Swift follows **idiomatic Swift 5.9 and later**: value semantics, optionals, exhaustive enums, and explicit access control are language strengths and should be used as such.
-
-### PL-SW-001 — Naming Follows Swift Conventions
-
-- Types and protocols: `UpperCamelCase`. Members and locals: `lowerCamelCase`, named for their meaning ([Naming](docs/code-style/core/naming.md)).
-
-```swift
-protocol PaymentGateway { func charge(_ order: Order) throws -> Receipt }
-```
-
-### PL-SW-002 — Explicit Access Control
-
-- Write access levels explicitly. Default to `private`; widen to `fileprivate` or `internal` only when a real consumer needs it.
-
-```swift
-public struct ConfigLoader {
-    private let decoder: JSONDecoder
-    public func load(from url: URL) throws -> Config { /* ... */ }
-}
-```
-
-### PL-SW-003 — `let` over `var`
-
-Use `let` unless mutation is required. Keep `var` locals narrowly scoped.
-
-```swift
-let total = items.reduce(0, +)
-```
-
-### PL-SW-004 — Guard Clauses for Early Exit
-
-Validate early with `guard` and keep the successful path at base indentation ([Control Flow](docs/code-style/core/control-flow.md)). Avoid `else` after a branch that already exits.
-
-```swift
-func open(_ request: Request) throws -> Session {
-    guard request.isValid else { throw SessionError.invalidRequest }
-    guard let user = request.user else { throw SessionError.missingUser }
-    return try Session.open(for: user)
-}
-```
-
-Prefer `guard let` when a missing value ends the function and the unwrapped
-value belongs to the success path.
-
-```text
-− if let                              │ ✓ Pureline
-if let user = users[id] {             │ guard let user = users[id] else {
-    return user.name                  │     return "Guest"
-}                                     │ }
-                                      │
-return "Guest"                        │ return user.name
-```
-
-### PL-SW-005 — Optionals Are Unwrapped Safely
-
-- Unwrap with `if let` or `guard let`; use `??` for simple defaults. Never force-unwrap (`!`) or `try!` outside tests; there, use `XCTUnwrap`.
-
-```swift
-guard let cached = cache[key] else { return nil }
-let name = user.nickname ?? user.login
-```
-
-### PL-SW-006 — Value Types by Default
-
-Model data as `struct` and `enum`. Use `class` only for shared identity or mutable reference state, and mark it `final` unless inheritance is designed in.
-
-```swift
-struct Money: Equatable { let cents: Int; let currency: Currency }
-```
-
-### PL-SW-007 — Protocols Only for Real Abstractions
-
-Introduce a protocol for a real interchangeable implementation, API boundary, or test seam. A single concrete type with no seam should stay concrete ([Architecture](docs/code-style/core/architecture.md)).
-
-```swift
-protocol Clock { func now() -> Date }
-struct Scheduler { let clock: any Clock }
-```
-
-### PL-SW-008 — Exhaustive `switch` over Enums
-
-Switch over enums without `default` so the compiler flags new cases. Use `if case` or `guard case` for a single pattern.
-
-```swift
-enum SessionState { case ready, closed, failed }
-
-func label(for state: SessionState) -> String {
-    switch state {
-    case .ready: return "Ready"
-    case .closed: return "Closed"
-    case .failed: return "Failed"
-    }
-}
-```
-
-### PL-SW-009 — Small, Focused Functions
-
-Keep functions to one level of abstraction: a short sequence of named steps. Extract a helper when a block needs a name to be understood ([Functions](docs/code-style/core/functions.md)).
-
-```swift
-func submit(_ order: Order) throws {
-    try validate(order)
-    try orders.save(order, receipt: payment.charge(order))
-}
-```
-
-### PL-SW-010 — Folder Density
-
-A Swift source folder should contain at most **10 hand-maintained `.swift` files** by default; generated and test files do not count. This is a review threshold: split along responsibility boundaries, never into meaningless nested folders ([Structure](docs/code-style/core/structure.md)).
-
-```text
-Sources/Checkout/
-    Order.swift
-    PaymentFlow.swift
-```
-
-### PL-SW-011 — Tooling Enforces Format and Lint
-
-- Format with `swift-format` and lint with `SwiftLint` using the project-agreed configuration; keep exceptions there, with reasons, not as scattered `// swiftlint:disable` comments.
-
-```bash
-swift-format lint --recursive Sources Tests
-swiftlint lint --strict
-```
-
----
-
-Apply the [shared core rules](docs/code-style/README.md#shared-rules) together with this profile. Language-native rules and explicit profile exceptions take precedence over cross-language syntax preferences. [Cohesion over Size](docs/code-style/core/structure.md) applies throughout.
-
-## Kotlin Profile
-
-### PL-KT-001 — val over var
-
-Default to `val`. Use `var` only when a value truly changes and the mutation stays local. See [State and Side Effects](docs/code-style/core/state-and-side-effects.md).
-
-```kotlin
-val retries = 3
-val limit = retries * 2
-```
-
-### PL-KT-002 — Data Classes for Plain Data
-
-Use `data class` for values that carry data and compare by content. Do not hand-write `equals`, `hashCode`, or copy boilerplate.
-
-```kotlin
-data class SessionId(val value: String)
-```
-
-### PL-KT-003 — Sealed Types with Exhaustive when
-
-Model states as `sealed interface` and branch with an exhaustive `when` expression. Avoid `else`, which silently absorbs new cases.
-
-```kotlin
-sealed interface ConnectionState {
-    data object Idle : ConnectionState
-    data class Connected(val host: String) : ConnectionState
-    data class Failed(val reason: String) : ConnectionState
-}
-
-fun describe(state: ConnectionState): String = when (state) {
-    ConnectionState.Idle -> "idle"
-    is ConnectionState.Connected -> "connected to ${state.host}"
-    is ConnectionState.Failed -> "failed: ${state.reason}"
-}
-```
-
-### PL-KT-004 — Null Safety Without !!
-
-Use `?.` for optional access and `?:` for fallback values. Prefer a
-separate null guard when a missing value causes an early return. Never use
-`!!` outside tests.
-
-```text
-− Elvis with early return               │ ✓ Pureline
-val user = users[id] ?: return "Guest"  │ val user = users[id]
-                                        │ if (user == null) {
-return user.name                        │     return "Guest"
-                                        │ }
-                                        │
-                                        │ return user.name
-```
-
-### PL-KT-005 — Scope Functions Only When They Read Clearly
-
-Use `let`, `run`, or `apply` when they remove a temporary name or configure one object. Do not chain or nest them; a plain statement is clearer.
-
-```kotlin
-fun salutation(name: String?): String =
-    name?.trim()?.let { "Dear $it" } ?: "Guest"
-```
-
-### PL-KT-006 — Extension Functions with Narrow Scope
-
-Add an extension only when it reads as a property of the receiver. Avoid extensions on `Any` or broad types, and never hide side effects behind one.
-
-```kotlin
-fun String.toSlug(): String = trim().lowercase().replace(' ', '-')
-```
-
-### PL-KT-007 — Named Arguments for Booleans and Many Parameters
-
-Name arguments for every boolean flag and for any call with more than two parameters. A bare `true` tells the reader nothing.
-
-```kotlin
-fun openSession(host: String, port: Int, secure: Boolean) = println("$host:$port $secure")
-openSession(host = "example.org", port = 443, secure = true)
-```
-
-### PL-KT-008 — Guard Clauses and Small Functions
-
-Reject invalid input first and return immediately, so the success path stays unindented. Each function performs one step and fits on one screen. See [Control Flow](docs/code-style/core/control-flow.md) and [Functions](docs/code-style/core/functions.md).
-
-```kotlin
-fun resolveName(name: String?, isActive: Boolean): String {
-    if (name == null) {
-        return "guest"
-    }
-
-    if (!isActive) {
-        return "inactive"
-    }
-
-    return name
-}
-```
-
-### PL-KT-009 — Naming
-
-Types use UpperCamelCase. Functions, properties, and parameters use lowerCamelCase. Top-level `const val` uses UPPER_SNAKE_CASE.
-
-```kotlin
-class SessionService
-const val MAX_PACKET_SIZE = 4096
-val retryLimit = 3
-fun openSession() {}
-```
-
-### PL-KT-010 — Folder Density
-
-Keep at most 10 hand-maintained source files per folder by default. Generated files do not count. Past that limit, split by responsibility, not by file type, and document any justified exception.
-
-```text
-src/main/kotlin/space/example/project/
-    session/   (SessionService.kt, SessionState.kt)
-    network/   (PacketCodec.kt, ConnectionPool.kt)
-```
-
-### PL-KT-011 — Tooling
-
-Run ktlint for formatting and detekt for static analysis in CI. Fix findings, or suppress one with a narrow, commented reason.
-
-```bash
-./gradlew ktlintCheck detekt
-```
-
----
-
 # 16. Tooling, Severity, and Stable Rule IDs
 
 Pureline tooling should share the same rule specification across:
@@ -4850,9 +3757,9 @@ Pureline rules fall into three severity classes so tooling enforces real defects
 
 Each rule is enforced through the lightest reliable mechanism for the language:
 
-- `formatter`: canonical language formatter (`rustfmt`, `gofmt`, `ruff format`, `prettier`, `biome`, `clang-format`, `dart format`, `dotnet format`)
+- `formatter`: canonical language formatter (`rustfmt`, `gofmt`, `ruff format`, `prettier`, `biome`, `clang-format`, `dart format`)
 - `typechecker`: compiler or static type checker (`tsc --strict`, `mypy`/`pyright`, `rustc`, `dart analyze`)
-- `linter`: ecosystem linter (`clippy`, `ruff`, `eslint`, `golangci-lint`, `clang-tidy`, `detekt`, `SwiftLint`)
+- `linter`: ecosystem linter (`clippy`, `ruff`, `eslint`, `golangci-lint`, `clang-tidy`)
 - `ast-check`: Pureline language-aware AST inspection
 - `review`: human or AI-assisted code review
 
@@ -4874,10 +3781,6 @@ Examples across comment syntaxes:
 # pureline-ignore PL-PY-007: dynamic third-party webhook payload normalized below
 ```
 
-```lua
--- pureline-ignore PL-LUA-003: external C host provides this global handle
-```
-
 ```css
 /* pureline-ignore PL-CSS-004: utility class intentionally overrides component spacing */
 ```
@@ -4890,7 +3793,7 @@ Suppressions without a rule ID or without a reason are invalid. Blanket file-wid
 
 **Emerald and Emvus tooling requirement:** use separate grammars for `.ems` and `.ev`. The checker must distinguish real syntax and resolved AST constructs from textual lookalikes; macro-generated declarations, inferred tuple/list forms, optional method-declaration parentheses, and optional Emvus semicolons require language-aware handling. Existing and newly added profile IDs must produce consistent diagnostics across tools.
 
-**Versioning:** Existing rule IDs are never renumbered. See [CHANGELOG.md](CHANGELOG.md) for the complete version history from 1.4 through 1.8.
+**Versioning:** Existing rule IDs are never renumbered. See [CHANGELOG.md](CHANGELOG.md) for the complete version history from 1.4 through 2.0.
 
 ---
 
